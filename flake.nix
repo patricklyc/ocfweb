@@ -18,11 +18,14 @@
         pkgs = import nixpkgs {
           inherit system;
         };
+        pythonVersion = pkgs.lib.fileContents ./.python-version;
+        python =
+          pkgs."python${pkgs.lib.versions.major pythonVersion}${pkgs.lib.versions.minor pythonVersion}";
       in
       {
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
-            python314
+            python
             uv
           ];
         };

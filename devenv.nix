@@ -1,10 +1,13 @@
 { pkgs, lib, config, inputs, ... }:
 
+let
+  pythonVersion = lib.fileContents ./.python-version;
+in
 {
   cachix.enable = false;
   languages.python = {
     enable = true;
-    package = pkgs.python314;
+    package = pkgs."python${lib.versions.major pythonVersion}${lib.versions.minor pythonVersion}";
     venv = {
       enable = true;
     };
